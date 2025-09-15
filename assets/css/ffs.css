@@ -1,0 +1,46 @@
+html {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  position: relative;
+  padding-bottom: 5rem;
+  min-height: 100%;
+}
+
+.mgtop-5 {
+  margin-top: 5%;
+}
+
+.mgtop-10 {
+  margin-top: 10%;
+}
+
+.mgcent {
+  margin: auto;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+.pd5 {
+  padding: 10px;
+  padding-top: 5px;
+  padding-bottom: 10px;
+}
+
+.fixed-footer {
+  position: relative;
+  text-align: center;
+}
+
+.sticky-footer {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  text-align: center;
+}
