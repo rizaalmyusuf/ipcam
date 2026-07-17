@@ -5,9 +5,10 @@
   $username = $_POST['username'];
   $pass = md5($_POST['password']);
   $sql="SELECT * FROM akun WHERE username = '$username'";
-  $result=mysqli_query($konek,$sql);
-  $rowcount=mysqli_num_rows($result);
-  $row=mysqli_fetch_array($result,MYSQLI_NUM);
+  $result = db_query($konek, $sql);
+  $rows = db_fetch_all($result, SQLITE3_NUM);
+  $rowcount = count($rows);
+  $row = isset($rows[0]) ? $rows[0] : false;
 
   if (empty($username) || empty($_POST['password'])) {
     header('location:../../index.php?pages=login&act=flbf');

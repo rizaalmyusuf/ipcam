@@ -11,8 +11,9 @@ $sn = $_POST['sn'];
 $ket = $_POST['ket'];
 $stat = $_POST['stat'];
 $sql = "SELECT * FROM tipcam WHERE ipaddress = '$ip'";
-if ($result=mysqli_query($konek,$sql)) {
-  $rowcount=mysqli_num_rows($result);
+$result = db_query($konek, $sql);
+if ($result) {
+  $rowcount = count(db_fetch_all($result, SQLITE3_NUM));
   if($rowcount > 0) {
     header("location:../../index.php?pages=input&act=arrt");
   }
@@ -20,12 +21,12 @@ if ($result=mysqli_query($konek,$sql)) {
     header("location:../../index.php?pages=input&act=flbf");
   }
   else if(isset($ip) && isset($user) && isset($pwd) && isset($location) && isset($typelocation)) {
-    mysqli_query($konek, "INSERT INTO tipcam(ipaddress, user, password, typelocation, location, merk, model, sn, ket, stat) VALUES('$ip','$user', '$pwd', '$typelocation', '$location','$merk','$model','$sn','$ket','$stat')");
+    db_exec($konek, "INSERT INTO tipcam(ipaddress, user, password, typelocation, location, merk, model, sn, ket, stat) VALUES('$ip','$user', '$pwd', '$typelocation', '$location','$merk','$model','$sn','$ket','$stat')");
     header("location:../../index.php?pages=input&act=succ");
   }
   else {
     header("location:../../index.php?pages=input&act=fail");
   }
-  mysqli_free_result($result);
+  db_free_result($result);
 }
 ?>

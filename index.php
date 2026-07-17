@@ -1,4 +1,13 @@
 <?php
+  if (php_sapi_name() === 'cli-server') {
+    $requestPath = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+    $filePath = __DIR__ . $requestPath;
+
+    if ($requestPath !== '/index.php' && is_file($filePath)) {
+      return false;
+    }
+  }
+
   session_start();
   if(!isset($_GET['pages'])) {
     if(isset($_SESSION['username']) && isset($_SESSION['password'])) {

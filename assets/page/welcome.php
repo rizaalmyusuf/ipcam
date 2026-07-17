@@ -104,23 +104,23 @@
                   <th><b>Serial Number</b></th>
                 </tr>
                 <?php
-                  include 'assets/function/koneksi.php';
                   if (!isset($_GET['f'])) {
-                    $sql = mysqli_query($konek,"SELECT * FROM tipcam ORDER BY ip_id DESC");
+                    $sql = db_query($konek,"SELECT * FROM tipcam ORDER BY ip_id DESC");
                   }
                   else if (isset($_GET['f'])) {
                     if($_GET['f'] == 'office') {
-                      $sql = mysqli_query($konek,"SELECT * FROM tipcam WHERE typelocation = 1");
+                      $sql = db_query($konek,"SELECT * FROM tipcam WHERE typelocation = 1");
                     } elseif ($_GET['f'] == 'outdoor') {
-                      $sql = mysqli_query($konek,"SELECT * FROM tipcam WHERE typelocation = 2");
+                      $sql = db_query($konek,"SELECT * FROM tipcam WHERE typelocation = 2");
                     } elseif ($_GET['f'] == 'kelas') {
-                      $sql = mysqli_query($konek,"SELECT * FROM tipcam WHERE typelocation = 3");
+                      $sql = db_query($konek,"SELECT * FROM tipcam WHERE typelocation = 3");
                     } elseif ($_GET['f'] == 'all') {
-                      $sql = mysqli_query($konek,"SELECT * FROM tipcam ORDER BY ip_id DESC");
+                      $sql = db_query($konek,"SELECT * FROM tipcam ORDER BY ip_id DESC");
                     }
                   }
                   $no =1;
-                  while($data = mysqli_fetch_array($sql)) {
+                  $rows = db_fetch_all($sql);
+                  foreach ($rows as $data) {
                   ?>
                   <tr>
                     <td><?php echo $no;?></td>

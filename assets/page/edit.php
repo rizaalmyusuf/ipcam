@@ -2,11 +2,12 @@
   if(!isset($_SESSION['username'])) {
   header('location:index.php?pages=login&act=ndlg'); }
   require_once("assets/function/koneksi.php");
+  $data = array();
 
   if(isset($_GET['id'])){
 		$id		= $_GET['id'];
-		$query	= mysqli_query($konek,'SELECT * FROM tipcam WHERE ip_id = "'.$id.'"');
-		$data  	= mysqli_fetch_array($query);
+    $query	= $konek->query('SELECT * FROM tipcam WHERE ip_id = "'.$id.'"');
+    $data  	= $query ? $query->fetchArray(SQLITE3_ASSOC) : false;
 	}
 ?>
 <!DOCTYPE html>
